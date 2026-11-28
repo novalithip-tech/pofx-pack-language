@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the PoF-X Pack Language or this replication package, please cite it using these metadata."
+title: "PoF-X: sealed rule packs and a deterministic verdict kernel. A technical note for researchers"
+version: "1.0.0"
+date-released: "2026-11-28"
+authors:
+  - family-names: "Hani"
+    given-names: "I. A. E."
+    orcid: "https://orcid.org/0009-0000-0607-2089"
+    affiliation: "Novalith Holdings OÜ"
+license:
+  - CC-BY-4.0
+  - MIT
+url: "https://platform.ethtopology.com/tools"
+keywords:
+  - deterministic verdicts
+  - rules as code
+  - compliance checking
+  - runtime verification
+  - replayability
