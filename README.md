@@ -1,5 +1,9 @@
 # PoF-X Pack Language and public verdict API
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623442.svg)](https://doi.org/10.5281/zenodo.24623442)
+
+Mirror of the Zenodo record https://doi.org/10.5281/zenodo.24623442 (version 1.0.0; all versions: https://doi.org/10.5281/zenodo.24623441). The other files here are byte-identical to that record; this README differs from it only by this paragraph and the badge.
+
 This repository holds the open PoF-X Pack Language (version 1, public edition, 28 November 2026), example packs, and a
 replication script that calls the free PoF-X API. The PoF-X kernel itself is proprietary and is not in this repository;
 it is reached through the API at https://platform.ethtopology.com/tools. The API is offered for learning, research and
