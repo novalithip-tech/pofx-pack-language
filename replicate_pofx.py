@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-# PoF-X public API replication script (version 1.0.1, 2026-11-28).
+# PoF-X public API replication script (version 1.0.2, 2026-11-28).
 # Calls the public PoF-X API, sends each request twice, checks that verdict content is byte-equal,
 # writes raw responses with sha256, and compares with a recorded SHA256SUMS file if one is given.
 # Standard library only. The API key is read from the environment and is never printed or written.
@@ -20,14 +20,16 @@ import urllib.request
 BASE = "https://platform.ethtopology.com"
 
 # Keys whose values may differ between two identical calls (times, ids, quota counters).
-VOLATILE = {"time", "timestamp", "served_at", "request_id", "latency_ms", "elapsed_ms",
+VOLATILE = {"runs_left_today", "gate_and_barriers_ms",  # observed per-call fields of check_own_pack
+            "time", "timestamp", "served_at", "request_id", "latency_ms", "elapsed_ms",
             "remaining", "quota", "limit_remaining", "server_time"}
 
 
 def call(path, body, key):
     data = json.dumps(body, sort_keys=True).encode("utf-8")
     req = urllib.request.Request(BASE + path, data=data, method="POST",
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json",
+                                          "User-Agent": "pofx-replicate/1.0.2 (+https://doi.org/10.5281/zenodo.24623441)"})
     if key:
         req.add_header("Authorization", "Bearer " + key)
     with urllib.request.urlopen(req, timeout=60) as resp:

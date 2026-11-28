@@ -2,13 +2,16 @@
 
 This record holds the open PoF-X Pack Language (version 1, public edition, 28 November 2026), an example pack, a technical
 note, and a
-replication script that calls the free PoF-X API. The PoF-X kernel itself is proprietary and is not included;
+replication script that calls the free PoF-X API. The PoF-X kernel itself (a deterministic program in C++17, not an AI system) is proprietary and is not included;
 it is reached through the API at https://platform.ethtopology.com/tools. The API is offered for learning, research and
 experiments only, with no service commitment; commercial use of the kernel requires a written agreement.
 
 ## What is here
 - `pack_language_v1_public_20261128.txt`: the language text, exactly as served at https://platform.ethtopology.com/pack-language.txt (sha256 in SHA256SUMS).
-- `TECHNICAL_NOTE_v1.0.1.md`: the technical note; read its section "Read this first" before any use.
+- `TECHNICAL_NOTE_v1.0.2.md`: the technical note; read its section "Read this first" before any use.
+- `ABSTRACT.md`: the overview, including how PoF-X relates to formal methods.
+- `INTEGRATION_GUIDE.md` with `ex1_api_node.py`, `ex2_local_kernel_node.py`, `mcp_client_example.py`,
+  `mcp_config_example.json`, `records.csv`: three complete systems (API, kernel in your system, kernel in your silicon).
 - `av_following_demo.pofxpack`: an example pack (an automated-vehicle following test, section 14 of the language); the
   public maritime packs, with legal citations, can be listed and checked through the API.
 - `replicate_pofx.py`: sends each request twice, checks that the verdict content is identical and writes the raw responses with sha256; with `--expected` it compares with an earlier run's SHA256SUMS.

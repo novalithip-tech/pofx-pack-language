@@ -1,0 +1,24 @@
+# PoF-X: abstract and overview (as published in the Zenodo description)
+
+**What this is.** PoF-X is an experimental tool for checking records of measured values against explicit threshold rules, so that every result can be re-checked by anyone. It is **not an AI or machine-learning system**: it is a deterministic kernel written in C++17, built so that the same input always gives the same verdict and so that it can run fast enough for the applications it targets. It has two parts: an open specification language (the "pack language", text included in this record) and a proprietary checking engine (the "kernel").
+
+**How it is offered.** The public API is for trials, development and feedback from the research community only. For real use the kernel itself is installed inside the user's own system, or implemented in the user's silicon where lower latency and faster response are needed, under a written agreement. No speed figure is claimed here for those builds.
+
+**The pack language.** Packs are written in a text language specific to the PoF-X kernel; the kernel reads no other language. Packs are checked and sealed through the API connected to the kernel. Any change to the declaration of a sealed pack, however small and however deliberate or expert, is detected and makes the kernel refuse to load that pack; a modified pack can only be sealed again as a new pack with a new identity, which is visible in every result chain. The quality and accuracy of a pack depend entirely on whoever writes it; given the pack and the records, the verdict is deterministic.
+
+**Relation to formal methods and verification.** PoF-X sits in runtime verification and specification-based checking, not theorem proving:
+
+
+- *Specification:* a pack declares measured fields (unit and admissible range), derived quantities built only from a fixed set of forms (ratio, difference, sum, product, weighted sum, power, min, max; no expressions or programs), and "barriers": threshold constraints of six forms (at least, more than, at most, less than, between, equal within a tolerance), each tied to a citation of its source.
+- *Checking the specification:* the `certify` command checks that a pack is well formed and, where it can, proves properties of its mathematics over the declared ranges (for packs graded Tier A, concavity and monotonicity, so that a verdict exists for every admissible record). Packs that cannot be proved this way load as Tier B, with the reason stated.
+- *Monitoring:* the `gate` command judges each record (one row of values) against the sealed pack and returns ADMIT, REJECT or NOVERDICT, plus a normalised margin B = slack / scale for every barrier, a quantitative distance to the threshold comparable in spirit to robustness in signal temporal logic. A value outside its declared range gives NOVERDICT, never a guessed verdict.
+- *Evidence:* `seal` freezes the pack; `replay` re-derives every verdict from the sealed pack, the records and the output chain, so a third party can confirm results without trusting the operator.
+- *Limits:* records are judged one at a time (no temporal operators in the published language); the tool checks given values against a given specification and does not prove that a system is safe; the kernel source is not published.
+
+**Example** (section 14 of the language text). A test-track pack for an automated vehicle states three operator-chosen rules: speed at most 36.1 m/s, following gap at least 25 m, lateral offset between -0.5 and 0.5 m. For the records (speed, gap, offset) = (30, 40, 0.1), (38, 40, 0.1), (30, 20, 0.1) and (30, 40, 0.7) the kernel returned, on 28 November 2026: ADMIT; REJECT on the speed rule; REJECT on the gap rule; REJECT on the lane rule.
+
+**Intended users.** Researchers and engineers in runtime verification and monitoring, scenario-based testing of automated systems (for example automated driving), safety assurance (where replayable evidence is needed), and rules-as-code / legal informatics (rules tied to the clause that states them).
+
+**Abbreviations.** PoF-X: the name of the system. C++17: the 2017 edition of the C++ programming language standard. API: application programming interface (the public web service). MCP: Model Context Protocol, a standard by which AI assistants call external tools; the same checks are offered through it. SHA-256: the cryptographic hash used to identify files. DOI: digital object identifier. CC BY 4.0 and MIT: the licences of the texts and of the script.
+
+**Status.** Experimental and offered for research. A verdict is a supporting result on the values given, not an official approval; values are not checked for truth. Read "Read this first: status and responsibility" in the technical note before use. The API comes with no service commitment; commercial use of the kernel requires a written agreement. Licences: texts and packs CC BY 4.0; the script MIT; patent and trademark rights are not licensed.
