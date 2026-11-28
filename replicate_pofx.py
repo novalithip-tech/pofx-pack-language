@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-# PoF-X public API replication script (version 1.0.0, 2026-11-28).
+# PoF-X public API replication script (version 1.0.1, 2026-11-28).
 # Calls the public PoF-X API, sends each request twice, checks that verdict content is byte-equal,
 # writes raw responses with sha256, and compares with a recorded SHA256SUMS file if one is given.
 # Standard library only. The API key is read from the environment and is never printed or written.
 #
 # Usage:
-#   PFX_KEY=pfk_... python3 replicate_pofx.py --out out_run1 [--av-pack packs/av_following_demo.pofxpack] [--expected recorded/SHA256SUMS]
+#   PFX_KEY=pfk_... python3 replicate_pofx.py --out out_run1 [--av-pack av_following_demo.pofxpack] [--expected recorded/SHA256SUMS]
 #
 # Exit code: 0 all checks pass, 1 a determinism or expected-hash mismatch, 2 a call failed.
 
@@ -101,8 +101,8 @@ def main():
             for line in f:
                 h, n = line.split()
                 exp[n] = h
-        for n, h in sums.items():
-            match = exp.get(n) == h
+        for n in sorted(set(exp) | set(sums)):
+            match = exp.get(n) is not None and exp.get(n) == sums.get(n)
             ok = ok and match
             print(json.dumps({"file": n, "matches_recorded": match}))
 

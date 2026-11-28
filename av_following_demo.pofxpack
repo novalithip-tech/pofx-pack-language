@@ -1,0 +1,55 @@
+[pack]
+id = av_following_demo
+version = 1.0.0
+format = pofx11.2
+period = 2026 to 2026
+citation_audit_date = 2026-11-28
+
+[field]
+id = speed
+unit = m/s
+range = 0, 70
+
+[field]
+id = gap
+unit = m
+range = 0, 500
+
+[field]
+id = lateral_offset
+unit = m
+range = -5, 5
+
+[barrier]
+id = speed_cap
+quantity = speed
+form = ceiling
+limit = 36.1
+scale = limit
+unit = m/s
+role = requirement
+citation_class = operator
+citation = operator-chosen test-track speed cap (no published source)
+
+[barrier]
+id = minimum_gap
+quantity = gap
+form = minimum
+limit = 25
+scale = limit
+unit = m
+role = requirement
+citation_class = operator
+citation = operator-chosen minimum following gap for this test (no published source)
+
+[barrier]
+id = lane_keeping
+quantity = lateral_offset
+form = band
+limit = -0.5
+upper = 0.5
+scale = 0.5
+unit = m
+role = requirement
+citation_class = operator
+citation = operator-chosen lane-keeping band for this test (no published source)
