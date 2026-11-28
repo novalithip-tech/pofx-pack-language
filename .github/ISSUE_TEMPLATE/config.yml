@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: E-mail (private feedback)
-    url: mailto:hani@novalithip.com?subject=PoF-X%20feedback
-    about: For anything you prefer not to post in public. Subject "PoF-X feedback".
+  - name: Private feedback by e-mail
+    url: https://platform.ethtopology.com/tools
+    about: "For anything you prefer not to post in public, e-mail hani@novalithip.com with the subject PoF-X feedback."
   - name: Zenodo record (cite this)
     url: https://doi.org/10.5281/zenodo.24623441
     about: The citable record of the note, the language text, the example pack and the script.
