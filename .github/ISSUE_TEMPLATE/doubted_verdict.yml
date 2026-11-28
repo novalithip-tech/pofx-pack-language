@@ -1,0 +1,41 @@
+name: Doubted verdict
+description: A verdict you doubt, with the sealed pack, the records and the chain so anyone can replay it.
+title: "[Doubted verdict] "
+labels: ["doubted-verdict"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste personal data, secrets or confidential measurements. Synthetic or anonymised values are enough.
+        A verdict is a supporting result on the values given, not an official approval.
+  - type: input
+    id: pack_sha256
+    attributes:
+      label: Sealed pack sha256
+      description: The sha256 of the sealed pack file (64 hex digits).
+    validations:
+      required: true
+  - type: textarea
+    id: pack
+    attributes:
+      label: Sealed pack text (or a link to it)
+      render: text
+  - type: textarea
+    id: records
+    attributes:
+      label: Records (CSV or JSON)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: chain
+    attributes:
+      label: Chain (or a link to it)
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and why
+      description: Name the rule sentence and its source.
+    validations:
+      required: true

@@ -1,0 +1,19 @@
+name: Speed, scale or integration need
+description: A speed, scale or integration need that the current routes (public API, MCP) do not meet.
+title: "[Need] "
+labels: ["need"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste personal data, secrets or confidential material. Requests for a private build of the kernel can also go through the request_kernel tool or hani@novalithip.com.
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: Latency, records per second, deployment (on premises, embedded, silicon), interfaces.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Your use and what you measured so far

@@ -1,0 +1,23 @@
+name: Rule the language cannot express
+description: A rule from your field that the PoF-X Pack Language cannot state.
+title: "[Language gap] "
+labels: ["language-gap"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste personal data, secrets or confidential material.
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule, word for word, with its source
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field or domain
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried in the language and what failed
+      description: Section numbers of pack_language_v1_public_20261128.txt help.
