@@ -7,13 +7,15 @@ it is reached through the API at https://platform.ethtopology.com/tools. The API
 experiments only, with no service commitment; commercial use of the kernel requires a written agreement.
 
 ## What is here
-- `pack_language_v1_public_20261128.txt`: the language text, exactly as served at https://platform.ethtopology.com/pack-language.txt (sha256 in SHA256SUMS).
-- `TECHNICAL_NOTE_v1.0.2.md`: the technical note; read its section "Read this first" before any use.
+- `pack_language_v1_public_20261128.txt`: the language text, as served at https://platform.ethtopology.com/pack-language.txt on 28 November 2026 (sha256 in SHA256SUMS); the served copy now carries one extra header line with this record's DOI.
+- `TECHNICAL_NOTE_v1.0.3.md`: the technical note; read its section "Read this first" before any use.
 - `ABSTRACT.md`: the overview, including how PoF-X relates to formal methods.
 - `INTEGRATION_GUIDE.md` with `ex1_api_node.py`, `ex2_local_kernel_node.py`, `mcp_client_example.py`,
   `mcp_config_example.json`, `records.csv`: three complete systems (API, kernel in your system, kernel in your silicon).
 - `av_following_demo.pofxpack`: an example pack (an automated-vehicle following test, section 14 of the language); the
   public maritime packs, with legal citations, can be listed and checked through the API.
+- `eu_sulphur_at_berth.sealed.pofxpack`, `fueleu_2025.sealed.pofxpack`: two of those maritime packs as sealed files (EU sulphur at berth, FuelEU Maritime 2025), byte-equal with the files the service loads.
+- `speed_*.txt`: raw speed records for the kernel and the API (see section 5 of the note).
 - `replicate_pofx.py`: sends each request twice, checks that the verdict content is identical and writes the raw responses with sha256; with `--expected` it compares with an earlier run's SHA256SUMS.
 
 ## Run

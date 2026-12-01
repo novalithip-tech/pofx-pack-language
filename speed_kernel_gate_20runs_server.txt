@@ -1,0 +1,6 @@
+PoF-X kernel speed record: one whole gate process each run (start, load sealed pack, judge 4 records, write chain, exit)
+pack av_following_demo sealed, records.csv (4 records, faf27ab8...), 20 runs, wall clock, perf_counter, called from Python
+machine: the platform server (a VM), x86_64 cpus 4 | kernel build sha256 prefix cd6f59b395486da1 | date 2026-11-30T13:08:26Z
+gate exit codes: [1] (1 = at least one reject) | distinct gate outputs: ['1f92beda0fddf710']
+ms per run: 2.033 1.647 1.623 1.560 1.579 1.569 1.625 1.607 1.542 1.573 1.619 1.573 1.586 1.550 1.575 1.563 1.572 1.548 1.572 1.557
+median 1.573 ms | min 1.542 | max 2.033 | mean 1.604

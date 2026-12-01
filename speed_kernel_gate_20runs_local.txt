@@ -1,0 +1,7 @@
+PoF-X kernel speed record: one whole gate process each run (start, load sealed pack, judge 4 records, write chain, exit)
+pack av_following_demo sealed (367d808a...), records.csv (faf27ab8...), 20 runs, wall clock, perf_counter
+machine: x86_64 cpus 2 | a Linux VM on an office PC, kernel started through a glibc 2.39 runtime loader (adds start time)
+kernel build sha256 prefix cd6f59b395486da1 | date 2026-11-28T12:31:29Z
+gate exit codes: [1] (1 = at least one reject, as expected) | distinct gate outputs: ['1f92beda0fddf710']
+ms per run: 109.141 51.622 48.759 47.916 49.072 52.901 47.469 48.619 50.526 46.066 48.549 48.228 49.297 41.196 47.860 45.877 44.552 44.455 44.295 46.410
+median 48.072 ms | min 41.196 | max 109.141 | mean 50.640

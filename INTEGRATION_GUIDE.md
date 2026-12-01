@@ -1,11 +1,11 @@
-# PoF-X integration guide: three complete systems (version 1.0.2)
+# PoF-X integration guide: three complete systems (version 1.0.3)
 
 Tested on 28 November 2026: example 1 (CSV mode) against the public API, twice, with the four records of `records.csv`;
 example 2 against a frozen kernel build, twice, byte-identical outputs; the MCP client with the official Python SDK `mcp`
 2.3.0 (server pofx-tools 1.7.0, 20 tools). All gave admit; reject speed_cap; reject minimum_gap; reject lane_keeping
-(section 14 of the language text). The MQTT mode of example 1 was not run. The replay step of example 2 was added after that test, using the expect-file
-format verified by hand with the same build (replay exit 0 verified, 5 after one changed pin, 4 for a refused expect file);
-the script with that step was not re-run.
+(section 14 of the language text). The MQTT mode of example 1 was not run. Example 2 with its replay step was re-run
+twice on 28 November 2026 with the same build: replay exit 0 (verified) both times, outputs byte-identical; one changed pin
+gave exit 5 and a refused expect file gave exit 4, as documented.
 
 Every system below has the same six parts: (1) data sources, (2) an adapter that maps values to the pack's field names and
 units, (3) the PoF-X kernel with your sealed pack, (4) verdict consumers (an AI agent, a control node, a dashboard),

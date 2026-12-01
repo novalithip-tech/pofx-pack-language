@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use the PoF-X Pack Language or this replication package, please cite it using these metadata."
 title: "PoF-X: sealed rule packs and a deterministic verdict kernel. A technical note for researchers"
-version: "1.0.2"
-date-released: "2026-11-28"
+version: "1.0.3"
+date-released: "2026-11-30"
 authors:
   - family-names: "Hani"
     given-names: "I. A. E."

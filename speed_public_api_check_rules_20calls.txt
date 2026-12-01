@@ -1,0 +1,5 @@
+PoF-X public API speed record: POST /api/tools/check_rules, pack marpol_vi_sulphur_global, 2 records (the replicate_pofx.py 1.0.2 case), no key
+client: the server's own network; the round trip leaves and re-enters through the public address (TLS, CDN) | date 2026-11-28T12:30:20Z
+HTTP status each call: 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 | verdicts seen: ['["admit", "reject"]']
+ms per call: 1015.1 937.2 982.7 1173.6 891.4 909.5 980.1 966.0 858.7 925.8 908.6 1017.4 965.5 907.6 903.6 884.6 953.5 1016.7 916.1 951.8
+median 944.5 ms | min 858.7 | max 1173.6
